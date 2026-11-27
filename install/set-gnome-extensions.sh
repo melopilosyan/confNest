@@ -87,28 +87,44 @@ gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true
 gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true
 gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 0
 gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock unblur-in-overview true
-gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default_rounded'
+gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default'
 gsettings set org.gnome.shell.extensions.blur-my-shell pipelines "{
 'pipeline_default': {'name': <'Default'>, 'effects': <[
-  <{'type': <'refraction'>, 'id': <'effect_1'>, 'params': <{
-    'texture_repeat': <0>, 'tint_color': <(0.141176477, 0.15686275, 0.23137255, 0.9)>,
-    'backdrop_zoom': <1>, 'shadow': <0.28>, 'strength': <0.42>, 'blur_radius': <17>,
-    'tint': <0.41>, 'rgb_fringing': <0.08>, 'edge_size': <22>, 'rim_width': <4.8>,
-    'falloff': <2.4>, 'corner_radius': <22>, 'gloss': <0.55>}>}>
+  <{'type': <'dual_kawase_blur'>, 'id': <'effect_11'>, 'params': <{
+    'unscaled_radius': <30>, 'brightness': <0.85>}>}>,
+  <{'type': <'luminosity'>, 'id': <'effect_12'>, 'params': <{
+    'brightness_shift': <0>, 'brightness_multiplicator': <1>, 'contrast': <0.9>,
+    'contrast_center': <0.5>, 'saturation_multiplicator': <1.1>}>}>
 ]>},
-'pipeline_default_rounded': {'name': <'Default rounded'>, 'effects': <[
-  <{'type': <'native_static_gaussian_blur'>, 'id': <'effect_2'>, 'params': <{
-    'unscaled_radius': <43>, 'brightness': <0.56>}>}>,
-  <{'type': <'corner'>, 'id': <'effect_3'>, 'params': <{
-    'corners_top': <true>, 'radius': <12>}>}>
+'pipeline_liquid_glass': {'name': <'Liquid Glass'>, 'effects': <[
+  <{'type': <'luminosity'>, 'id': <'effect_21'>, 'params': <{'saturation_multiplicator': <1.1>}>}>,
+  <{'type': <'refraction'>, 'id': <'effect_22'>, 'params': <{'tint': <0>}>}>,
+  <{'type': <'noise'>, 'id': <'effect_23'>, 'params': <{'noise': <0.1>}>}>
+]>},
+'pipeline_vapor_glass': {'name': <'Vapor Glass'>, 'effects': <[
+  <{'type': <'luminosity'>, 'id': <'effect_31'>, 'params': <{'saturation_multiplicator': <1.1>}>}>,
+  <{'type': <'wave'>, 'id': <'effect_32'>, 'params': <@a{sv} {}>}>,
+  <{'type': <'refraction'>, 'id': <'effect_33'>, 'params': <{'tint': <0>}>}>,
+  <{'type': <'noise'>, 'id': <'effect_34'>, 'params': <{'noise': <0.1>}>}>
+]>},
+'pipeline_classic_light_background': {'name': <'Classic Light Background'>, 'effects': <[
+  <{'type': <'dual_kawase_blur'>, 'id': <'effect_41'>, 'params': <{
+    'unscaled_radius': <30>, 'brightness': <0.5>}>}>,
+  <{'type': <'color'>, 'id': <'effect_42'>, 'params': <{
+    'color': <(1.0, 1.0, 1.0, 0.25)>, 'blend_mode': <17>}>}>
+]>},
+'pipeline_classic_dark_background': {'name': <'Classic Dark Background'>, 'effects': <[
+  <{'type': <'dual_kawase_blur'>, 'id': <'effect_51'>, 'params': <{
+    'unscaled_radius': <30>, 'brightness': <0.5>}>}>,
+  <{'type': <'color'>, 'id': <'effect_52'>, 'params': <{
+    'color': <(0.4, 0.4, 0.4, 0.3)>, 'blend_mode': <17>}>}>
 ]>},
 'pipeline_popups': {'name': <'Popups'>, 'effects': <[
-  <{'type': <'refraction'>, 'id': <'effect_4'>, 'params': <{
-    'tint_color': <(0.141176477, 0.15686275, 0.23137255, 1.0)>, 'corner_radius': <24>,
-    'falloff': <2.4>, 'blur_radius': <35>, 'strength': <0.85>, 'rim_width': <5.7>,
-    'shadow': <0.85>, 'texture_repeat': <0>, 'rgb_fringing': <0.54>, 'tint': <0.5>,
-    'backdrop_zoom': <1.11>}>}>,
-  <{'type': <'corner'>, 'id': <'effect_5'>, 'params': <{'radius': <18>}>}>
+  <{'type': <'wave'>, 'id': <'effect_61'>, 'params': <{
+    'frequency': <36>, 'octaves': <1>, 'vapor_octaves': <2>, 'vapor_speed': <1.03>, 'grain': <30>,
+    'brightness': <1.1>, 'dispersion': <20>, 'flow_speed_factor': <0.35>}>}>,
+  <{'type': <'refraction'>, 'id': <'effect_62'>, 'params': <{
+    'tint': <0.15>, 'tint_color': <(0.141176, 0.156863, 0.231373, 1.0)>}>}>
 ]>}}"
 
 # Configure Vitals
