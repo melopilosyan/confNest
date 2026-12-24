@@ -19,12 +19,16 @@ git config --global alias.zup "for-each-ref --sort='authordate:iso8601' --format
 git config --global merge.tool meld
 git config --global pull.rebase true
 git config --global push.default current
+git config --global push.autoSetupRemote true
 git config --global rebase.autosquash true
 
 git config --global color.ui auto
 git config --global commit.verbose true
 git config --global core.excludesfile "$CONFIGS_DIR/git/global-ignore"
 git config --global init.defaultBranch master
+
+git config --global diff.algorithm histogram # Clearer diffs on moved/edited lines
+git config --global diff.colorMoved plain    # Highlight moved blocks in diffs
 
 # kitty-diff integration
 # Usage:
